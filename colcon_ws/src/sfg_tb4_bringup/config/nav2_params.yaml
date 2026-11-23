@@ -1,5 +1,5 @@
 # Spezifisch: Roboter-Geometrie, Geschwindigkeitslimits, Sensorik, Collision-Monitor-Zonen.
-# Wird NACH nav2_params_common.yaml geladen und überschreibt dort gleiche Parameter.
+# Wird NACH nav2_params_common.yaml geladen und überschreibt dort gesetzte Parameter.
 
 controller_server:
   ros__parameters:
