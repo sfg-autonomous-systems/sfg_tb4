@@ -26,10 +26,10 @@ sfg_utils__add_component("locomotion_controller" "${PROJECT_NAME}::LocomotionCon
   "src/locomotion_controller_component.cpp"
   DEPENDENCIES
   PRIVATE
-  ${geometry_msgs_TARGETS}
+  geometry_msgs::geometry_msgs
   rclcpp::rclcpp
   rclcpp_components::component
-  ${sfg_agent_msgs_TARGETS}
+  sfg_agent_msgs::sfg_agent_msgs
   sfg_fastdds_bridge::sfg_fastdds_bridge
   sfg_utils::sfg_utils
   PUBLIC
