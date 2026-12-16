@@ -23,6 +23,8 @@ RUN git clone -b "v1.3.1" --depth 1 "https://github.com/Livox-SDK/Livox-SDK2.git
     cd "Livox-SDK2" && \
     cmake -B "build" \
         -DCMAKE_BUILD_TYPE=Release \
+        # Livox SDK2 declares a minimum CMake version that CMake 4 no longer supports.
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
         # cstdint is no longer included by default in Ubuntu 24.04's version of gcc, so we need to add it manually.
         -DCMAKE_CXX_FLAGS="-include cstdint" && \
     cmake --build "build" -j$(nproc) && \
