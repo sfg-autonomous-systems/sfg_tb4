@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <optional>
 #include <string>
@@ -8,8 +9,17 @@
 #include <rclcpp/qos.hpp>
 #include <rclcpp/serialized_message.hpp>
 
-#include "sfg_fastdds_bridge/detail/data_writer_handle.hpp"
-#include "sfg_fastdds_bridge/detail/participant_handle.hpp"
+// Forward declare these so we don't need any detail headers, which are not installed.
+namespace eprosima::fastdds::dds
+{
+    class DataWriter;
+    class Topic;
+}
+
+namespace sfg_fastdds_bridge::detail
+{
+    class ParticipantHandle;
+}
 
 namespace sfg_fastdds_bridge
 {
@@ -41,6 +51,6 @@ namespace sfg_fastdds_bridge
         // Declaration order matters for correct destruction.
         std::shared_ptr<detail::ParticipantHandle> m_participant;
         std::shared_ptr<eprosima::fastdds::dds::Topic> m_topic;
-        detail::DataWriterHandle m_writer;
+        std::unique_ptr<eprosima::fastdds::dds::DataWriter, std::function<void(eprosima::fastdds::dds::DataWriter *)>> m_writer;
     };
 }
