@@ -10,8 +10,17 @@
 #include <rclcpp/qos.hpp>
 #include <rclcpp/serialized_message.hpp>
 
-#include "sfg_fastdds_bridge/detail/data_reader_handle.hpp"
-#include "sfg_fastdds_bridge/detail/participant_handle.hpp"
+// Forward declare these so we don't need any detail headers, which are not installed.
+namespace eprosima::fastdds::dds
+{
+    class DataReader;
+    class Topic;
+}
+
+namespace sfg_fastdds_bridge::detail
+{
+    class ParticipantHandle;
+}
 
 namespace sfg_fastdds_bridge
 {
@@ -60,6 +69,6 @@ namespace sfg_fastdds_bridge
         Listener m_listener;
         std::shared_ptr<detail::ParticipantHandle> m_participant;
         std::shared_ptr<eprosima::fastdds::dds::Topic> m_topic;
-        detail::DataReaderHandle m_reader;
+        std::unique_ptr<eprosima::fastdds::dds::DataReader, std::function<void(eprosima::fastdds::dds::DataReader *)>> m_reader;
     };
 }
