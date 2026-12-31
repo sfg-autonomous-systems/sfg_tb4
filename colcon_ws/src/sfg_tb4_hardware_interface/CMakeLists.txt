@@ -34,8 +34,6 @@ sfg_utils__add_component("locomotion_controller" "${PROJECT_NAME}::LocomotionCon
   sfg_utils::sfg_utils
   PUBLIC
   sfg_hardware_interface::sfg_hardware_interface
-  EXPORT_DEPENDENCIES
-  sfg_hardware_interface
 )
 
 # ########################################################################################################
