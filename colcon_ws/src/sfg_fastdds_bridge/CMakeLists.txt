@@ -38,10 +38,6 @@ sfg_utils__add_library(${PROJECT_NAME}
   rcpputils::rcpputils
   rmw_fastrtps_shared_cpp::rmw_fastrtps_shared_cpp
   rosidl_runtime_c::rosidl_runtime_c
-  EXPORT_DEPENDENCIES
-  fastdds
-  rclcpp
-  rosidl_runtime_cpp
 )
 
 if(BUILD_TESTING)
